@@ -7,11 +7,7 @@ const DatLichHenModal = ({ show, onClose, nhaDatId }) => {
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedTime, setSelectedTime] = useState("");
 
-    const handleBookAppointment = async () => {
-        if (!selectedDate || !selectedTime) {
-            toast.error("Vui lòng chọn ngày và giờ hẹn!");
-            return;
-        }
+    
 
         const selectedDateTime = new Date(`${selectedDate}T${selectedTime}:00`);
         const isoUTC = new Date(selectedDateTime.getTime() - (selectedDateTime.getTimezoneOffset() * 60000)).toISOString();
