@@ -11,6 +11,7 @@ function RegisterForm() {
   const [soDienThoai, setSoDienThoai] = useState("");
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
+  const [diaChi, setDiaChi] = useState("");
   const [showOTP, setShowOTP] = useState(false);
   const [tempData, setTempData] = useState(null);
 
@@ -47,6 +48,7 @@ function RegisterForm() {
         HoTen: hoTen,
         SoDienThoai: soDienThoai,
         email,
+        DiaChi: diaChi,
       };
 
       const res = await axios.post("http://localhost:5000/api/register/send-otp", userData, {
@@ -126,7 +128,15 @@ function RegisterForm() {
                   <input type="text" className={`form-control ${errors.soDienThoai ? "is-invalid" : ""}`} placeholder="Số điện thoại" value={soDienThoai} onChange={(e) => setSoDienThoai(e.target.value)} />
                   {errors.soDienThoai && <div className="text-danger">{errors.soDienThoai}</div>}
                 </div>
-
+                <div className="mb-3">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Địa chỉ"
+                    value={diaChi}
+                    onChange={(e) => setDiaChi(e.target.value)}
+                  />
+                </div>
 
               </>
             )}

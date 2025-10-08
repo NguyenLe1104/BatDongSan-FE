@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import "bootstrap/dist/css/bootstrap.min.css";
 import { fetchLoaiNhaDatList } from "../services/fetchData";
+
 function TimKiem({ onSearch }) {
     const [filters, setFilters] = useState({
         TenNhaDat: "",
@@ -13,122 +14,91 @@ function TimKiem({ onSearch }) {
         GiaMax: "",
         DienTichMin: "",
         DienTichMax: "",
-        searchText: "" // Search text được lấy từ input
+        searchText: ""
     });
 
     const thanhPhoVN = [
         "Hà Nội",
-        "Hồ Chí Minh",
+        "Thành phố Hồ Chí Minh",
         "Đà Nẵng",
         "Hải Phòng",
         "Cần Thơ",
+        "Thừa Thiên Huế",
         "An Giang",
-        "Bà Rịa - Vũng Tàu",
         "Bắc Giang",
-        "Bắc Kạn",
-        "Bạc Liêu",
         "Bắc Ninh",
-        "Bến Tre",
+        "Thái Nguyên",
+        "Đồng Nai",
         "Bình Định",
-        "Bình Dương",
-        "Bình Phước",
-        "Bình Thuận",
-        "Cà Mau",
-        "Cao Bằng",
         "Đắk Lắk",
         "Đắk Nông",
-        "Điện Biên",
-        "Đồng Nai",
-        "Đồng Tháp",
-        "Gia Lai",
         "Hà Giang",
-        "Hà Nam",
-        "Hà Tĩnh",
-        "Hải Dương",
-        "Hậu Giang",
-        "Hòa Bình",
+        "Nam Định",
         "Hưng Yên",
         "Khánh Hòa",
-        "Kiên Giang",
-        "Kon Tum",
-        "Lai Châu",
         "Lâm Đồng",
-        "Lạng Sơn",
+        "Lai Châu",
         "Lào Cai",
-        "Long An",
-        "Nam Định",
-        "Nghệ An",
-        "Ninh Bình",
-        "Ninh Thuận",
         "Phú Thọ",
-        "Phú Yên",
-        "Quảng Bình",
-        "Quảng Nam",
         "Quảng Ngãi",
-        "Quảng Ninh",
         "Quảng Trị",
-        "Sóc Trăng",
+        "Thanh Hóa",
+        "Nghệ An",
+        "Hà Tĩnh",
+        "Cao Bằng",
+        "Điện Biên",
+        "Lạng Sơn",
         "Sơn La",
         "Tây Ninh",
-        "Thái Bình",
-        "Thái Nguyên",
-        "Thanh Hóa",
-        "Thừa Thiên Huế",
-        "Tiền Giang",
-        "Trà Vinh",
-        "Tuyên Quang",
         "Vĩnh Long",
-        "Vĩnh Phúc",
-        "Yên Bái"
+        "Đồng Tháp",
+        "Kiên Giang",
+        "Cà Mau"
     ];
+
     const [loaiDatList, setLoaiDatList] = useState([]);
+
     useEffect(() => {
         loadData();
     }, []);
 
     const loadData = async () => {
         try {
-            const [loaiDat] = await Promise.all([fetchLoaiNhaDatList()]);
-            setLoaiDatList(loaiDat.data || []);
-
+            const loaiDat = await fetchLoaiNhaDatList();
+            setLoaiDatList(Array.isArray(loaiDat) ? loaiDat : loaiDat.data || []);
         } catch (error) {
             console.error("Lỗi khi tải dữ liệu:", error);
         }
     };
+
+
+    const triggerSearch = (newFilters) => {
+        setFilters(newFilters);
+        onSearch(newFilters); // gọi API tìm kiếm luôn
+    };
+
     const handleChange = (e) => {
         const { name, value } = e.target;
+        let newFilters = { ...filters };
 
-        // Cập nhật filter khi người dùng thay đổi input
         if (name === "GiaBan" && value.includes("-")) {
             const [min, max] = value.split("-").map(Number);
-            setFilters((prev) => ({
-                ...prev,
-                GiaMin: min,
-                GiaMax: max,
-            }));
+            newFilters = { ...filters, GiaMin: min, GiaMax: max };
         } else if (name === "DienTich" && value.includes("-")) {
             const [min, max] = value.split("-").map(Number);
-            setFilters((prev) => ({
-                ...prev,
-                DienTichMin: min,
-                DienTichMax: max,
-            }));
+            newFilters = { ...filters, DienTichMin: min, DienTichMax: max };
         } else {
-            setFilters((prev) => ({
-                ...prev,
-                [name]: value
-            }));
+            newFilters = { ...filters, [name]: value };
         }
+
+        triggerSearch(newFilters);
     };
+
     const handleSearchInputChange = (e) => {
         const { value } = e.target;
-        setFilters((prev) => ({
-            ...prev,
-            searchText: value // Cập nhật trường tìm kiếm
-        }));
+        const newFilters = { ...filters, searchText: value };
+        triggerSearch(newFilters);
     };
-
-
 
     return (
         <div className="container mt-3">
@@ -141,15 +111,11 @@ function TimKiem({ onSearch }) {
                             placeholder="Tìm kiếm nhà đất"
                             name="searchText"
                             value={filters.searchText}
-                            onChange={handleSearchInputChange} // Lắng nghe thay đổi tìm kiếm
+                            onChange={handleSearchInputChange}
                         />
-                        <button className="btn btn-danger" type="button" onClick={() => onSearch(filters)}>
-                            Tìm kiếm
-                        </button>
                     </div>
                 </div>
 
-                {/* Các bộ lọc khác như Thành Phố, Loại Đất, Giá, Diện Tích */}
                 <div className="col-md-8 mx-auto">
                     <div className="d-flex gap-2">
                         <select className="form-select" name="ThanhPho" onChange={handleChange}>
@@ -189,5 +155,6 @@ function TimKiem({ onSearch }) {
             </div>
         </div>
     );
-};
+}
+
 export default TimKiem;

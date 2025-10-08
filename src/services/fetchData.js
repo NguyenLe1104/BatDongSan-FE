@@ -56,15 +56,10 @@ export const fetchNhaDatListUser = async (page = 1, limit = 8) => {
 };
 export const fetchLoaiNhaDatList = async () => {
     try {
-        const response = await loaiNhaDatApi.getAll();
+        const response = await loaiNhaDatApi.getAllNoPaging();
         return response.data;
     } catch (error) {
         console.error("Lỗi khi tải loại đất:", error);
-        return {
-            data: [],
-            currentPage: 1,
-            totalPages: 1,
-            totalItems: 0
-        };
+        return [];
     }
 }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import loginImage from '../assets/login.png';
 import { Link } from "react-router-dom";
@@ -9,8 +9,22 @@ function LoginForm() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [rememberMe, setRenameberMe] = useState(false);
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
+
+    useEffect(() => {
+        const savedUsername = localStorage.getItem("savedUsername");
+        const savedPassword = localStorage.getItem("savedPassword");
+        if (savedUsername) {
+            setUsername(savedUsername);
+            setRenameberMe(true);
+        }
+        if (savedPassword) {
+            setPassword(savedPassword);
+        }
+    }, []);
+
     const handleLogin = async (e) => {
         e.preventDefault();
         setError("");
@@ -36,6 +50,14 @@ function LoginForm() {
                 }
 
                 window.dispatchEvent(new Event("storage")); // Cập nhật Header ngay lập tức
+                //nho tk
+                if (rememberMe) {
+                    localStorage.setItem("savedUsername", username);
+                    localStorage.setItem("savedPassword", password);
+                } else {
+                    localStorage.removeItem("savedUsername");
+                    localStorage.removeItem("savedPassword");
+                }
 
                 alert("Đăng nhập thành công!");
 
@@ -56,6 +78,7 @@ function LoginForm() {
     const togglePassword = () => {
         setShowPassword(!showPassword);
     };
+
 
     return (
         <>
@@ -127,7 +150,10 @@ function LoginForm() {
                             {/* Nhớ tài khoản và quên mật khẩu */}
                             <div className="d-flex justify-content-between align-items-center mb-3">
                                 <div>
-                                    <input type="checkbox" id="rememberMe" />
+                                    <input type="checkbox" id="rememberMe"
+                                        checked={rememberMe}
+                                        onChange={(e) => setRenameberMe(e.target.checked)}
+                                    />
                                     <label htmlFor="rememberMe" className="ms-2">
                                         Nhớ tài khoản
                                     </label>

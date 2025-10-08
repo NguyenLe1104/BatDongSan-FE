@@ -8,7 +8,7 @@ import PhanTrang from "../../components/PhanTrang";
 import diaChiApi from "../../api/DiaChiApi";
 import "../../style/QuanLyBatDongSan.css";
 import SearchAdmin from "../../components/SearchAdmin";
-
+import nhanVienApi from "../../api/NhanVienApi";
 function Batdongsan() {
     const [showModal, setShowModal] = useState(false);
     const [nhaDatList, setNhaDatList] = useState([]);
@@ -51,12 +51,22 @@ function Batdongsan() {
         DienTichMin: "",
         DienTichMax: "",
     });
-
+    const [nhanVienList, setNhanVienList] = useState([]);
+    const [selectedNhanVien, setSelectedNhanVien] = useState({});
     useEffect(() => {
         loadData(currentPage, 5, filters);
         fetchProvinces();
+        fetchNhanVien();
     }, [currentPage, filters]);
 
+    const fetchNhanVien = async () => {
+        try {
+            const res = await nhanVienApi.getAll();
+            setNhanVienList(res.data);
+        } catch (error) {
+            console.error("Lỗi khi tải danh sách nhân viên:", error);
+        }
+    };
     const loadData = async (page = 1, limit = 5, filters = {}) => {
         try {
             const [nhaDat, loaiDat] = await Promise.all([
@@ -348,6 +358,27 @@ function Batdongsan() {
         setSelectedImages((prevImages) => [...prevImages, ...files]);
     };
 
+    const handleAssignNhanVien = async (nhaDatId) => {
+        const nhanVienId = selectedNhanVien[nhaDatId];
+        if (!nhanVienId) {
+            Swal.fire("Cảnh báo", "Vui lòng chọn nhân viên", "warning");
+            return;
+        }
+        try {
+            const res = await nhaDatApi.assignNhanVien(nhaDatId, nhanVienId); // <-- thêm dòng này
+            Swal.fire("Thành công", "Đã giao nhà đất cho nhân viên quản lý", "success");
+
+            setNhaDatList(prev =>
+                prev.map(item =>
+                    item.id === nhaDatId ? res.data.data : item
+                )
+            );
+        } catch (error) {
+            Swal.fire("Lỗi", error.response?.data?.message || "Không thể gán nhân viên", "error");
+        }
+    };
+
+
     return (
         <AdminPage>
             <h2 className="mb-4">Bất động sản</h2>
@@ -359,7 +390,7 @@ function Batdongsan() {
                 loaiDatList={loaiDatList}
             />
             <button type="button" className="btn btn-primary mb-3" onClick={openModal}>
-                Thêm bất động sản
+                Thêm nhà đất
             </button>
             {nhaDatList.length > 0 ? (
                 <div className="table-container">
@@ -381,6 +412,7 @@ function Batdongsan() {
                                 <th>Hướng</th>
                                 <th>Trạng thái</th>
                                 <th>Hình ảnh</th>
+                                <th>Nhân viên</th>
                                 <th>Hành động</th>
                             </tr>
                         </thead>
@@ -415,6 +447,38 @@ function Batdongsan() {
                                             ))}
                                         </div>
                                     </td>
+                                    <td>
+                                        {item.NhanVien ? (
+                                            <span>{item.NhanVien.User?.HoTen}</span>
+                                        ) : (
+                                            <>
+                                                <select
+                                                    className="form-select d-inline w-auto me-2 mb-2"
+                                                    value={selectedNhanVien[item.id] || ""}
+                                                    onChange={(e) =>
+                                                        setSelectedNhanVien({
+                                                            ...selectedNhanVien,
+                                                            [item.id]: e.target.value,
+                                                        })
+                                                    }
+                                                >
+                                                    <option value="">-- Chọn nhân viên --</option>
+                                                    {nhanVienList.map((nv) => (
+                                                        <option key={nv.id} value={nv.id}>
+                                                            {nv.User?.HoTen}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <button
+                                                    className="btn btn-sm btn-success"
+                                                    onClick={() => handleAssignNhanVien(item.id)}
+                                                >
+                                                    Giao
+                                                </button>
+                                            </>
+                                        )}
+                                    </td>
+
                                     <td>
                                         <div className="action-buttons">
                                             <button
@@ -451,7 +515,7 @@ function Batdongsan() {
                         <div className="modal-content">
                             <div className="modal-header">
                                 <h5 className="modal-title">
-                                    {isEditing ? "Cập nhật bất động sản" : "Thêm bất động sản"}
+                                    {isEditing ? "Cập nhật nhà đất" : "Thêm nhà đất"}
                                 </h5>
                                 <button
                                     type="button"

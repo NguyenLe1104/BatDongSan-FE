@@ -1,10 +1,26 @@
 import axios from 'axios';
+
 const API_URL = 'http://localhost:5000/api/nhanVien';
+
 const nhanVienApi = {
     getAll: async () => axios.get(API_URL),
-    getById: async (id) => axios.get(`${API_URL}/${id}`),
-    add: async (data) => axios.post(`${API_URL}`, data),
-    update: async (id, data) => axios.put(`${API_URL}/${id}`, data),
-    delete: async (id) => axios.delete(`${API_URL}/${id}`)
-}
+
+    getById: async (id) => axios.get(`${API_URL}/${id}`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("accessToken")}` }
+    }),
+
+    add: async (data) => axios.post(`${API_URL}`, data, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("accessToken")}` }
+    }),
+
+    update: async (id, data) => axios.put(`${API_URL}/${id}`, data, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("accessToken")}` }
+    }),
+
+    delete: async (id) => axios.delete(`${API_URL}/${id}`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("accessToken")}` }
+    }),
+
+};
+
 export default nhanVienApi;

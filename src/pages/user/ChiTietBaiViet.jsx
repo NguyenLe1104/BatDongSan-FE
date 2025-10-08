@@ -245,8 +245,6 @@ const ChiTietBaiViet = () => {
                                 </h3>
                             </div>
 
-                            {/* ĐÃ ẨN phần mô tả chi tiết */}
-
                             <div className="mb-4">
                                 <h5>Thông tin bất động sản</h5>
                                 <div className="row">
@@ -280,6 +278,15 @@ const ChiTietBaiViet = () => {
                                 </p>
                             </div>
 
+
+                            {/* Mô tả chi tiết */}
+                            <div className="mb-4">
+                                <h5>Mô tả chi tiết</h5>
+                                <p style={{ whiteSpace: "pre-line" }}>
+                                    {baiViet.MoTa || "Chưa có mô tả"}
+                                </p>
+                            </div>
+                            
                             <div className="mb-4">
                                 <h5>Thông tin liên hệ</h5>
                                 <div className="d-flex align-items-center mb-2">

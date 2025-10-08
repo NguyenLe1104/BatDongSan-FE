@@ -87,7 +87,7 @@ function AdminPage({ children }) {
                         <Link to="/admin/loaiDat">Loại đất</Link>
                     </Menu.Item>
                     <Menu.Item key="2" icon={<HomeOutlined />}>
-                        <Link to="/admin/batDongSan">Bất động sản</Link>
+                        <Link to="/admin/batDongSan">Nhà đất</Link>
                     </Menu.Item>
                     {isAdmin && (
                         <Menu.Item key="3" icon={<UserOutlined />}>

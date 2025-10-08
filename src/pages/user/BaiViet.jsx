@@ -194,7 +194,7 @@ const BaiViet = () => {
         setLoading(true);
 
         if (validate()) {
-            const token = localStorage.getItem("token");
+            const token = localStorage.getItem("accessToken");
             if (!token) {
                 setStatusMessage("Thất bại: Bạn cần đăng nhập để đăng bài viết.");
                 setStatusType("error");
@@ -420,7 +420,7 @@ const BaiViet = () => {
                                     <Row>
                                         <Col md={6}>
                                             <Form.Group className="mb-3" controlId="GiaBan">
-                                                <Form.Label>Giá bán <span style={{ color: 'red' }}>*</span></Form.Label>
+                                                <Form.Label>Giá bán/Cho thuê <span style={{ color: 'red' }}>*</span></Form.Label>
                                                 <Form.Control
                                                     type="text"
                                                     name="GiaBan"

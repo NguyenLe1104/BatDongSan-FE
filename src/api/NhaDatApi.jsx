@@ -24,6 +24,8 @@ const nhaDatApi = {
             throw error;
         }
     },
+    assignNhanVien: async (nhaDatId, nhanVienId) =>
+        axios.put(`${API_URL}/${nhaDatId}/assign`, { NhanVien_id: nhanVienId })
 };
 
 export default nhaDatApi;
