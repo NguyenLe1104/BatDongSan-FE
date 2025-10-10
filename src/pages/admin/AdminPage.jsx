@@ -24,10 +24,13 @@ function AdminPage({ children }) {
     const { token: { colorBgContainer, borderRadiusLG } } = theme.useToken();
     const navigate = useNavigate();
     const location = useLocation();
-
+    const [username, setUsername] = useState("");
     useEffect(() => {
         const storedRoles = JSON.parse(localStorage.getItem('roles') || '[]');
         setRoles(storedRoles);
+
+        const storedName = localStorage.getItem('username') || "Người dùng";
+        setUsername(storedName);
 
         // Kiểm tra và điều hướng nếu là ADMIN và không phải đang ở trang đăng nhập
         if (storedRoles.includes('ADMIN') && location.pathname === '/admin') {
@@ -157,7 +160,7 @@ function AdminPage({ children }) {
                                 color: '#333',
                             }}
                         >
-                            Admin
+                            {username}
                         </span>
                         <Button
                             className="btn btn-danger ms-3"
