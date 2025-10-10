@@ -53,6 +53,10 @@ function Batdongsan() {
     });
     const [nhanVienList, setNhanVienList] = useState([]);
     const [selectedNhanVien, setSelectedNhanVien] = useState({});
+
+    const roles = JSON.parse(localStorage.getItem("roles") || "[]");
+    const isAdmin = roles.includes("ADMIN");
+
     useEffect(() => {
         loadData(currentPage, 5, filters);
         fetchProvinces();
@@ -452,29 +456,37 @@ function Batdongsan() {
                                             <span>{item.NhanVien.User?.HoTen}</span>
                                         ) : (
                                             <>
-                                                <select
-                                                    className="form-select d-inline w-auto me-2 mb-2"
-                                                    value={selectedNhanVien[item.id] || ""}
-                                                    onChange={(e) =>
-                                                        setSelectedNhanVien({
-                                                            ...selectedNhanVien,
-                                                            [item.id]: e.target.value,
-                                                        })
-                                                    }
-                                                >
-                                                    <option value="">-- Chọn nhân viên --</option>
-                                                    {nhanVienList.map((nv) => (
-                                                        <option key={nv.id} value={nv.id}>
-                                                            {nv.User?.HoTen}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <button
-                                                    className="btn btn-sm btn-success"
-                                                    onClick={() => handleAssignNhanVien(item.id)}
-                                                >
-                                                    Giao
-                                                </button>
+                                                {isAdmin ? (
+                                                    <>
+                                                        <select
+                                                            className="form-select d-inline w-auto me-2 mb-2"
+                                                            value={selectedNhanVien[item.id] || ""}
+                                                            onChange={(e) =>
+                                                                setSelectedNhanVien({
+                                                                    ...selectedNhanVien,
+                                                                    [item.id]: e.target.value,
+                                                                })
+                                                            }
+                                                        >
+                                                            <option value="">-- Chọn nhân viên --</option>
+                                                            {nhanVienList.map((nv) => (
+                                                                <option key={nv.id} value={nv.id}>
+                                                                    {nv.User?.HoTen}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                        <button
+                                                            className="btn btn-sm btn-success"
+                                                            onClick={() => handleAssignNhanVien(item.id)}
+                                                        >
+                                                            Giao
+                                                        </button>
+                                                    </>
+                                                ) : (
+                                                    <span className="text-muted">Chưa được giao</span>
+
+
+                                                )}
                                             </>
                                         )}
                                     </td>

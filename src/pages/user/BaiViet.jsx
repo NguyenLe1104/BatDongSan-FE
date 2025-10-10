@@ -222,7 +222,7 @@ const BaiViet = () => {
                 const response = await quanLyBaiVietApi.taoBaiViet(formData, token);
                 const resData = response.data;
 
-                setStatusMessage(resData.message || "Thành công: Gửi bài viết thành công! Đang chờ admin duyệt.");
+                setStatusMessage(resData.message || "Thành công: Gửi bài viết thành công! Vui lòng chờ duyệt.");
                 setStatusType("success");
                 setForm({
                     TieuDe: "", // Reset TieuDe

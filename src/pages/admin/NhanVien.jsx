@@ -26,6 +26,7 @@ function NhanVien() {
     const loadData = async () => {
         try {
             const res = await nhanVienApi.getAll();
+
             setEmployeeList(res.data);
         } catch (error) {
             console.error('Lỗi khi tải dữ liệu:', error);

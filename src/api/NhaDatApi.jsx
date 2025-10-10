@@ -24,8 +24,17 @@ const nhaDatApi = {
             throw error;
         }
     },
-    assignNhanVien: async (nhaDatId, nhanVienId) =>
-        axios.put(`${API_URL}/${nhaDatId}/assign`, { NhanVien_id: nhanVienId })
+    assignNhanVien: (nhaDatId, nhanVienId) => {
+        return axios.put(
+            `${API_URL}/${nhaDatId}/assign`,
+            { NhanVien_id: nhanVienId },
+            {
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+                },
+            }
+        );
+    },
 };
 
 export default nhaDatApi;
